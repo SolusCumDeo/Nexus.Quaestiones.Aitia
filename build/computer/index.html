@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Warum ein Computer? — warum</title>
+  <style>
+    :root {
+      --bg: #07090c;
+      --frame-bg: rgba(9, 12, 16, 0.56);
+      --frame-border: rgba(215, 222, 232, 0.12);
+      --ink: #dde3ea;
+      --muted: #8b95a3;
+      --faint: #596270;
+      --accent: #b8c6d8;
+      --line: rgba(215, 222, 232, 0.10);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 5rem 1.25rem 3.5rem;
+      color: var(--ink);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse at center, rgba(7, 9, 12, 0.18) 0%, rgba(5, 7, 10, 0.82) 100%),
+        url("/assets/bg-nebelwald.jpg");
+      background-size: cover;
+      background-position: center bottom;
+      background-attachment: fixed;
+      font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+      font-size: 1.02rem;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .frame {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 3.5rem 3rem 2.25rem;
+      background: var(--frame-bg);
+      border: 1px solid var(--frame-border);
+      border-radius: 10px;
+      box-shadow:
+        0 28px 80px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 3.5rem;
+      font-family: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      color: var(--faint);
+    }
+
+    .topbar a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.18s ease;
+    }
+
+    .topbar a:hover {
+      color: var(--ink);
+    }
+
+    .tag {
+      display: block;
+      font-family: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--faint);
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      margin: 0 0 1.4rem;
+      font-size: 1.6rem;
+      font-weight: 400;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+
+    .origin {
+      margin: 0 0 2.75rem;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .origin p {
+      margin: 0 0 1rem;
+    }
+
+    .origin p:last-child {
+      margin-bottom: 0;
+    }
+
+    .core-idea {
+      margin: 2.5rem 0 3rem;
+      padding: 1.25rem 0 1.25rem 1.35rem;
+      border-left: 1px solid rgba(184, 198, 216, 0.32);
+    }
+
+    .core-idea p {
+      margin: 0;
+      font-size: 1.12rem;
+      font-style: italic;
+      color: var(--ink);
+    }
+
+    .levels {
+      margin: 0 0 3.25rem;
+    }
+
+    details {
+      border-top: 1px solid var(--line);
+    }
+
+    details:last-of-type {
+      border-bottom: 1px solid var(--line);
+    }
+
+    summary {
+      padding: 1.05rem 0.15rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      font-size: 0.96rem;
+      color: var(--muted);
+      transition: color 0.2s ease;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary:hover,
+    details[open] summary {
+      color: var(--ink);
+    }
+
+    .lvl-tag {
+      font-family: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-right: 0.65rem;
+      opacity: 0.85;
+    }
+
+    summary::after {
+      content: "+";
+      font-family: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+      font-size: 0.85rem;
+      color: var(--faint);
+      flex-shrink: 0;
+    }
+
+    details[open] summary::after {
+      content: "−";
+      color: var(--accent);
+    }
+
+    .lvl-body {
+      padding: 0 1rem 1.4rem 0.15rem;
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    .lvl-body p {
+      margin: 0 0 0.85rem;
+    }
+
+    .lvl-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .shadow {
+      margin: 0 0 3.25rem;
+      padding: 1.35rem 1.45rem;
+      background: rgba(5, 7, 10, 0.45);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .shadow-label {
+      display: block;
+      font-family: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--faint);
+      margin-bottom: 0.5rem;
+    }
+
+    .shadow p {
+      margin: 0;
+      font-style: italic;
+      font-size: 0.96rem;
+      color: var(--ink);
+      opacity: 0.92;
+    }
+
+    .nav-links {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin: 0 0 2.5rem;
+      font-family: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+      font-size: 0.76rem;
+    }
+
+    .nav-links a {
+      padding: 0.42rem 0.85rem;
+      border: 1px solid rgba(184, 198, 216, 0.22);
+      border-radius: 6px;
+      color: var(--muted);
+      text-decoration: none;
+      transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
+    }
+
+    .nav-links a:hover {
+      border-color: var(--accent);
+      color: var(--ink);
+      background: rgba(184, 198, 216, 0.06);
+    }
+
+    footer {
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-family: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+      font-size: 0.72rem;
+      color: var(--faint);
+    }
+
+    footer a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.18s ease;
+    }
+
+    footer a:hover {
+      color: var(--ink);
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 2rem 0.85rem;
+        background-attachment: scroll;
+      }
+      .frame {
+        padding: 2.25rem 1.4rem 1.6rem;
+      }
+      .topbar {
+        margin-bottom: 2.5rem;
+      }
+      h1 {
+        font-size: 1.35rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="frame">
+    <header class="topbar">
+      <a href="/">← warum</a>
+      <span>spur 01 · die idee</span>
+    </header>
+
+    <span class="tag">Ursprung · vor Hardware und Software</span>
+    <h1>Warum gibt es überhaupt einen Computer?</h1>
+
+    <section class="origin">
+      <p>
+        Lange bevor ein Computer auf dem Schreibtisch stand, war „Computer“ ein Beruf. Ganze Säle voller Menschen rechneten wochenlang Tabellen für Seefahrt, Sternenkarten, Brückenstatik und Buchhaltung – per Hand, auf Papier.
+      </p>
+      <p>
+        Das Problem war nicht, dass Menschen nicht rechnen konnten. Das Problem war, dass stupides Wiederholen ermüdet, Fehler erzeugt – und dass jede mechanische Maschine zuvor immer nur eine einzige Aufgabe beherrschte: Ein Webstuhl konnte nur weben, eine Rechenuhr nur zählen, eine Schreibmaschine nur Buchstaben auf Papier schlagen.
+      </p>
+    </section>
+
+    <section class="core-idea" aria-label="Der Kerngedanke">
+      <span class="tag">Die eigentliche Idee</span>
+      <p>
+        Nicht für jedes neue Problem eine neue Maschine bauen – sondern eine einzige Maschine, die man durch eine austauschbare Beschreibung verwandeln kann.
+      </p>
+    </section>
+
+    <section class="levels" aria-label="Drei Tiefen der Betrachtung">
+      <details>
+        <summary>
+          <span><span class="lvl-tag">[KIDS]</span>Ein Werkzeug, das sich selbst verwandelt</span>
+        </summary>
+        <div class="lvl-body">
+          <p>
+            Ein Hammer kann nur nageln. Eine Schere kann nur schneiden. Wenn du malen willst, brauchst du einen Stift – und für Musik ein Instrument.
+          </p>
+          <p>
+            Ein Computer ist anders: Er ist wie ein rasend schneller Helfer, dem du einen Zettel mit ganz einfachen Regeln gibst. Legst du ihm den Zeichen-Zettel hin, wird er zum Malbuch. Legst du ihm den Musik-Zettel hin, spielt er Töne. Die Maschine bleibt dieselbe – nur der Zettel wechselt.
+          </p>
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          <span><span class="lvl-tag">[USER]</span>Was der Computer abgelöst hat</span>
+        </summary>
+        <div class="lvl-body">
+          <p>
+            Früher standen in einem Arbeitszimmer lauter getrennte Dinge: Schreibmaschine, Rechenschieber, Karteikasten, Ordner, Fernschreiber, Fotoalbum. Jedes dieser Werkzeuge war an sein Material gebunden – Papier, Tinte, Metall, Film.
+          </p>
+          <p>
+            Der Durchbruch lag in der Übersetzung: Text, Zahlen, Bilder und Töne lassen sich alle als Muster aus einfachen Zuständen darstellen. Sobald das gelingt, braucht man nicht mehr zehn verschiedene Geräte, sondern eines, das diese Muster speichert, verändert und weitergibt.
+          </p>
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          <span><span class="lvl-tag">[NERD]</span>Von der Mechanik zur Universalmaschine</span>
+        </summary>
+        <div class="lvl-body">
+          <p>
+            Die Idee ruht auf vier Säulen: <strong>Alan Turing</strong> trennte die Maschine von ihrer Beschreibung (universelle Maschine). <strong>Konrad Zuse</strong> setzte Programmgesteuertheit binär und elektrisch um. <strong>Claude Shannon</strong> zeigte, dass logische Aussagen sich direkt als elektrische Schaltungen bauen lassen. <strong>John von Neumann</strong> formulierte das Prinzip, Befehle und Daten im selben Speicher zu halten.
+          </p>
+          <p>
+            Ab diesem Punkt ist Hardware nur noch der physikalische Träger für Zustände und Takt. Die eigentliche Funktion wandert in die Beschreibung (Software) – erkauft durch Diskretisierung, endliche Präzision und den Engpass zwischen Rechenwerk und Speicher.
+          </p>
+        </div>
+      </details>
+    </section>
+
+    <aside class="shadow" aria-label="Ausschlussraum und Gegenfrage">
+      <span class="shadow-label">Ausschlussraum · Gegenfrage</span>
+      <p>
+        Ein Computer kann alles ausführen, was sich eindeutig in Regeln und Zustände zerlegen lässt. Was bleibt zwangsläufig draußen – und was verlieren wir, wenn wir beginnen, die ganze Welt nur noch wie ein lösbares Rechenproblem zu betrachten?
+      </p>
+    </aside>
+
+    <nav class="nav-links" aria-label="Weitergehen">
+      <a href="/">← zurück zur Vorhalle (/)</a>
+      <a href="https://linux-raum-l4x9k1.nexus-genesis-it.workers.dev/hardware/">weiter in den Maschinenraum (/hardware/) →</a>
+    </nav>
+
+    <footer>
+      <span>status: offen · js: aus · cookies: keine</span>
+      <span>
+        <a href="https://linux-raum-l4x9k1.nexus-genesis-it.workers.dev/">linux-raum</a> ·
+        <a href="https://linux-raum-l4x9k1.nexus-genesis-it.workers.dev/impressum">impressum</a> ·
+        <a href="mailto:nexus.genesis.it@gmail.com">kontakt</a>
+      </span>
+    </footer>
+  </main>
+</body>
+</html>
