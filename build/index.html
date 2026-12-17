@@ -4,16 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>warum — Die Frage als Gegenstand</title>
+  <title>warum — Offener Raum</title>
   <style>
     :root {
-      --bg: #f6f3ec;
-      --paper: #fcfaf5;
-      --ink: #1f1e1b;
-      --muted: #625e55;
-      --line: rgba(31, 30, 27, 0.14);
-      --accent: #8f4326;
-      --accent-soft: rgba(143, 67, 38, 0.08);
+      --bg: #07090c;
+      --frame-bg: rgba(9, 12, 16, 0.56);
+      --frame-border: rgba(215, 222, 232, 0.12);
+      --ink: #dde3ea;
+      --muted: #8b95a3;
+      --faint: #596270;
+      --accent: #b8c6d8;
+      --line: rgba(215, 222, 232, 0.10);
     }
 
     *, *::before, *::after {
@@ -23,95 +24,104 @@
     body {
       margin: 0;
       min-height: 100vh;
-      padding: 3rem 1.25rem 2.5rem;
-      background-color: var(--bg);
+      padding: 5rem 1.25rem 3.5rem;
       color: var(--ink);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse at center, rgba(7, 9, 12, 0.18) 0%, rgba(5, 7, 10, 0.82) 100%),
+        url("/assets/bg-nebelwald.jpg");
+      background-size: cover;
+      background-position: center bottom;
+      background-attachment: fixed;
       font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
-      font-size: 1.05rem;
-      line-height: 1.72;
+      font-size: 1.02rem;
+      line-height: 1.8;
       -webkit-font-smoothing: antialiased;
     }
 
-    .sheet {
-      max-width: 720px;
+    .frame {
+      max-width: 680px;
       margin: 0 auto;
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      padding: 3.25rem 3rem 2.4rem;
-      box-shadow: 0 14px 40px rgba(31, 30, 27, 0.06);
+      padding: 3.5rem 3rem 2.25rem;
+      background: var(--frame-bg);
+      border: 1px solid var(--frame-border);
+      border-radius: 10px;
+      box-shadow:
+        0 28px 80px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
     }
 
     .topbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 2.75rem;
-      padding-bottom: 0.85rem;
-      border-bottom: 1px solid var(--line);
+      margin-bottom: 4rem;
       font-family: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
-      font-size: 0.76rem;
-      color: var(--muted);
-      letter-spacing: 0.02em;
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      color: var(--faint);
+    }
+
+    .hero {
+      margin-bottom: 4rem;
     }
 
     .mark {
       display: block;
-      font-size: 3.6rem;
+      font-size: 2.9rem;
       line-height: 1;
       color: var(--accent);
-      margin: 0 0 1.25rem;
-      font-weight: 400;
+      opacity: 0.78;
+      margin-bottom: 1.6rem;
     }
 
     h1 {
-      margin: 0 0 1rem;
-      font-size: 1.65rem;
+      margin: 0 0 1.25rem;
+      font-size: 1.5rem;
       font-weight: 400;
-      line-height: 1.35;
-      letter-spacing: -0.01em;
+      line-height: 1.45;
+      color: var(--ink);
+      max-width: 34ch;
     }
 
     .lead {
-      margin: 0 0 2.5rem;
+      margin: 0;
       color: var(--muted);
-      max-width: 58ch;
+      font-size: 0.96rem;
+      max-width: 52ch;
     }
 
-    /* Das Experiment: Eine einzige Frage im Zentrum */
     .probe {
-      margin: 2rem 0 2.5rem;
-      padding: 1.5rem 1.65rem;
-      border-left: 3px solid var(--accent);
-      background: var(--accent-soft);
-      border-radius: 0 4px 4px 0;
+      margin: 3.5rem 0 2.5rem;
+      padding: 1.25rem 0 1.25rem 1.35rem;
+      border-left: 1px solid rgba(184, 198, 216, 0.32);
     }
 
     .probe-label {
       display: block;
       font-family: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
-      font-size: 0.72rem;
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent);
-      margin-bottom: 0.4rem;
+      color: var(--faint);
+      margin-bottom: 0.45rem;
     }
 
     .probe-question {
       margin: 0;
-      font-size: 1.3rem;
+      font-size: 1.22rem;
       font-style: italic;
       color: var(--ink);
     }
 
-    /* Vier Blicke AUF die Frage statt einer schnellen Antwort */
     .lenses {
-      margin: 0 0 2.75rem;
+      margin: 0 0 3.75rem;
     }
 
     details {
       border-top: 1px solid var(--line);
-      padding: 0.25rem 0;
     }
 
     details:last-of-type {
@@ -119,46 +129,48 @@
     }
 
     summary {
-      padding: 0.95rem 0.25rem;
+      padding: 1.05rem 0.15rem;
       cursor: pointer;
       list-style: none;
       display: flex;
       justify-content: space-between;
       align-items: baseline;
       gap: 1rem;
-      font-size: 1.02rem;
-      color: var(--ink);
-      transition: color 0.15s ease;
+      font-size: 0.96rem;
+      color: var(--muted);
+      transition: color 0.2s ease;
     }
 
     summary::-webkit-details-marker {
       display: none;
     }
 
-    summary:hover {
-      color: var(--accent);
+    summary:hover,
+    details[open] summary {
+      color: var(--ink);
     }
 
     summary::after {
       content: "+";
       font-family: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
-      font-size: 0.95rem;
-      color: var(--accent);
+      font-size: 0.85rem;
+      color: var(--faint);
       flex-shrink: 0;
     }
 
     details[open] summary::after {
       content: "−";
+      color: var(--accent);
     }
 
     .lens-body {
-      padding: 0 1.25rem 1.2rem 0.25rem;
+      padding: 0 1rem 1.35rem 0.15rem;
+      font-size: 0.93rem;
       color: var(--muted);
-      font-size: 0.97rem;
     }
 
     .lens-body p {
-      margin: 0 0 0.7rem;
+      margin: 0 0 0.8rem;
     }
 
     .lens-body p:last-child {
@@ -168,177 +180,131 @@
     .counter-q {
       font-style: italic;
       color: var(--ink);
+      opacity: 0.9;
     }
 
-    /* Das Geländer */
     .railing {
-      margin: 2.5rem 0;
-      padding: 1.15rem 1.25rem;
-      border: 1px dashed var(--line);
-      border-radius: 4px;
-      font-family: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
-      font-size: 0.78rem;
-      color: var(--muted);
-      line-height: 1.8;
-    }
-
-    .railing strong {
-      display: block;
-      color: var(--ink);
-      font-weight: 600;
-      margin-bottom: 0.25rem;
-    }
-
-    /* Übergang in die kommenden Spuren */
-    .traces {
-      margin: 2.25rem 0 0;
-      padding-top: 1.5rem;
-      border-top: 1px solid var(--line);
-      font-size: 0.93rem;
-      color: var(--muted);
-    }
-
-    .traces h2 {
-      margin: 0 0 0.6rem;
-      font-family: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
-      font-size: 0.76rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--ink);
-    }
-
-    .traces ul {
-      margin: 0.5rem 0 0;
-      padding-left: 1.15rem;
-    }
-
-    .traces li {
-      margin: 0.25rem 0;
-    }
-
-    .tag-open {
+      margin: 0 0 3.5rem;
       font-family: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
       font-size: 0.72rem;
-      color: var(--accent);
-      margin-left: 0.35rem;
+      color: var(--faint);
+      line-height: 1.9;
+      letter-spacing: 0.02em;
     }
 
     footer {
-      margin-top: 2.75rem;
-      padding-top: 1rem;
+      padding-top: 1.25rem;
       border-top: 1px solid var(--line);
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 0.75rem;
       font-family: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
-      font-size: 0.74rem;
-      color: var(--muted);
+      font-size: 0.72rem;
+      color: var(--faint);
     }
 
     footer a {
-      color: var(--accent);
+      color: var(--muted);
       text-decoration: none;
+      transition: color 0.18s ease;
     }
 
     footer a:hover {
-      text-decoration: underline;
+      color: var(--ink);
     }
 
     @media (max-width: 600px) {
-      body { padding: 1.25rem 0.75rem; }
-      .sheet { padding: 2rem 1.35rem 1.75rem; }
-      .mark { font-size: 2.8rem; }
-      h1 { font-size: 1.4rem; }
+      body {
+        padding: 2rem 0.85rem;
+        background-attachment: scroll;
+      }
+      .frame {
+        padding: 2.25rem 1.4rem 1.6rem;
+      }
+      .topbar,
+      .hero {
+        margin-bottom: 2.75rem;
+      }
+      h1 {
+        font-size: 1.3rem;
+      }
     }
   </style>
 </head>
 <body>
-  <main class="sheet">
+  <main class="frame">
     <header class="topbar">
-      <span>warum.nexus-genesis-it</span>
-      <span>offener forschungsraum</span>
+      <span>warum</span>
+      <span>offener raum</span>
     </header>
 
-    <span class="mark" aria-hidden="true">?</span>
-
-    <h1>Bevor eine Antwort entsteht, hat die Frage bereits entschieden, wonach gesucht wird.</h1>
-
-    <p class="lead">
-      Diese Seite sammelt keine fertigen Antworten. Sie stellt das Fragen selbst in die Mitte – nicht als bloßes Werkzeug, um schnell an Fakten zu kommen, sondern als eigenen Untersuchungsgegenstand.
-    </p>
+    <section class="hero">
+      <span class="mark" aria-hidden="true">?</span>
+      <h1>Bevor eine Antwort entsteht, hat die Frage bereits entschieden, wonach gesucht wird.</h1>
+      <p class="lead">
+        Kein Katalog fertiger Antworten. Ein ruhiger Ort, um das Fragen selbst zu beobachten.
+      </p>
+    </section>
 
     <section class="probe" aria-label="Untersuchungsgegenstand">
-      <span class="probe-label">Gegenstand 00 · Die erste Frage</span>
+      <span class="probe-label">Gegenstand 00</span>
       <p class="probe-question">„Warum gibt es diese Seite?“</p>
     </section>
 
-    <section class="lenses" aria-label="Vier Blicke auf die Frage selbst">
+    <section class="lenses" aria-label="Blicke auf die Frage">
       <details>
-        <summary>1. Die Vorannahme — Was setzt diese Frage stillschweigend voraus?</summary>
+        <summary>Was setzt diese Frage stillschweigend voraus?</summary>
         <div class="lens-body">
           <p>
-            Wer „Warum?“ fragt, unterstellt bereits einen Zweck, ein Motiv oder eine Ursache. Noch bevor ein einziges Wort geantwortet wurde, ist der Gegenstand in das Raster von Grund und Folge eingeordnet.
+            Wer „Warum?“ fragt, unterstellt bereits einen Zweck oder eine Ursache. Noch vor jeder Antwort ist die Sache in das Raster von Grund und Folge eingeordnet.
           </p>
           <p class="counter-q">
-            Gegenfrage: Was wäre, wenn eine Sache zuerst einfach da ist – bevor sie einen Nutzen erfüllt?
+            Was wäre, wenn etwas zuerst einfach da ist – bevor es einen Nutzen erfüllt?
           </p>
         </div>
       </details>
 
       <details>
-        <summary>2. Suchraum &amp; Ausschlussraum — Was wird sichtbar, was bleibt draußen?</summary>
+        <summary>Was macht sie sichtbar – und was bleibt im Schatten?</summary>
         <div class="lens-body">
           <p>
-            Jede Frage öffnet einen Suchraum – und macht im selben Augenblick anderes unsichtbar. Die Frage nach dem „Warum“ richtet den Blick auf das Motiv des Handelns. Im Ausschlussraum bleibt, wie sich der Raum anfühlt, wie er gebaut ist oder was er beim Lesen auslöst.
+            Jede Frage öffnet einen Suchraum und verbannt zugleich anderes in den Ausschlussraum. Das „Warum“ sucht nach dem Motiv – und blendet dabei aus, wie sich der Raum anfühlt oder wie er gebaut ist.
           </p>
           <p class="counter-q">
-            Gegenfrage: Kann man bemerken, dass etwas fehlt, ohne schon zu wissen, wonach man fragt?
+            Kann man bemerken, dass etwas fehlt, ohne schon zu wissen, wonach man fragt?
           </p>
         </div>
       </details>
 
       <details>
-        <summary>3. Der Wechsel des Frageworts — Wie verschiebt sich der Gegenstand?</summary>
+        <summary>Was ändert sich, wenn das Fragewort wechselt?</summary>
         <div class="lens-body">
           <p>
-            Tauscht man nur das erste Wort aus, entsteht ein anderer Raum: <em>Was</em> ist diese Seite? (Wesen) · <em>Wie</em> wird hier gefragt? (Haltung &amp; Bewegung) · <em>Wer</em> fragt hier eigentlich? (Erinnerung &amp; Perspektive). Nicht nur die Antwort ändert sich – der Gegenstand selbst rückt in ein anderes Licht.
+            <em>Was</em> ist das? · <em>Wie</em> wird gefragt? · <em>Wer</em> fragt hier eigentlich? Mit dem ersten Wort verschiebt sich nicht nur die Antwort, sondern der Gegenstand selbst.
           </p>
           <p class="counter-q">
-            Gegenfrage: Stellen wir oft die falschen Fragen, weil uns das gewohnte Fragewort schneller über die Lippen geht?
+            Stellen wir oft die falschen Fragen, weil das gewohnte Wort schneller da ist?
           </p>
         </div>
       </details>
 
       <details>
-        <summary>4. Offener Raum — Was geschieht ohne sofortige Antwort?</summary>
+        <summary>Was geschieht ohne sofortige Antwort?</summary>
         <div class="lens-body">
           <p>
-            Nicht jede Frage muss sofort geschlossen werden. Eine vorläufige Beobachtung darf sich verändern, ein Widerspruch darf zunächst stehen bleiben. Wer nicht sofort bewertet oder kategorisiert, sieht mehr als nur das eigene Echo.
+            Nicht jede Frage muss sofort geschlossen werden. Eine Beobachtung darf vorläufig bleiben, ein Widerspruch darf stehen bleiben.
           </p>
           <p class="counter-q">
-            Gegenfrage: Fragen wir gerade, um etwas im Griff zu behalten – oder um wirklich hinzusehen?
+            Fragen wir, um etwas im Griff zu behalten – oder um wirklich hinzusehen?
           </p>
         </div>
       </details>
     </section>
 
-    <aside class="railing" aria-label="Das Geländer">
-      <strong>Das Geländer</strong>
-      Frage → Beobachtung → Vorannahme → Was wurde sichtbar? → Was blieb unsichtbar? → Neue Frage
-    </aside>
-
-    <section class="traces" aria-label="Kommende Spuren">
-      <h2>Offene Spuren (im Aufbau)</h2>
-      <p>
-        Aus dieser Haltung heraus entstehen schrittweise konkrete Spuren – vom Alltäglichen bis in die Tiefe der Technik:
-      </p>
-      <ul>
-        <li>Warum Elektrotechnik? — Welche alten Werkzeuge sie abgelöst hat und warum Signale die Welt veränderten <span class="tag-open">[folgt]</span></li>
-        <li>Warum Schichten im Computer? — Von der Hardware über Firmware bis zum Kernel <span class="tag-open">[folgt]</span></li>
-      </ul>
-    </section>
+    <p class="railing" aria-label="Das Geländer">
+      Frage → Beobachtung → Vorannahme → Sichtbar / Unsichtbar → Neue Frage
+    </p>
 
     <footer>
       <span>status: offen · js: aus · cookies: keine</span>
