@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Referenz — warum</title>
+  <style>
+    :root {
+      --bg: #07090c;
+      --frame-bg: rgba(9, 12, 16, 0.56);
+      --frame-border: rgba(215, 222, 232, 0.12);
+      --ink: #dde3ea;
+      --muted: #8b95a3;
+      --faint: #596270;
+      --accent: #b8c6d8;
+      --line: rgba(215, 222, 232, 0.10);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 5rem 1.25rem 3.5rem;
+      color: var(--ink);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse at center, rgba(7, 9, 12, 0.18) 0%, rgba(5, 7, 10, 0.82) 100%),
+        url("/assets/bg-nebelwald.jpg");
+      background-size: cover;
+      background-position: center bottom;
+      background-attachment: fixed;
+      font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+      font-size: 1.02rem;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .frame {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 3.5rem 3rem 2.25rem;
+      background: var(--frame-bg);
+      border: 1px solid var(--frame-border);
+      border-radius: 10px;
+      box-shadow:
+        0 28px 80px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 3.25rem;
+      font-family: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      color: var(--faint);
+    }
+
+    .topbar a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.18s ease;
+    }
+
+    .topbar a:hover {
+      color: var(--ink);
+    }
+
+    .tag {
+      display: block;
+      font-family: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--faint);
+      margin-bottom: 0.65rem;
+    }
+
+    h1 {
+      margin: 0 0 0.85rem;
+      font-size: 1.5rem;
+      font-weight: 400;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+
+    .lead {
+      margin: 0 0 2.75rem;
+      color: var(--muted);
+      font-size: 0.94rem;
+      max-width: 52ch;
+    }
+
+    .ref-list {
+      list-style: none;
+      margin: 0 0 3.25rem;
+      padding: 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .ref-list li {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .ref-list a {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1.25rem;
+      padding: 1rem 0.15rem;
+      text-decoration: none;
+      transition: color 0.18s ease;
+    }
+
+    .ref-title {
+      color: var(--ink);
+      font-size: 0.98rem;
+    }
+
+    .ref-path {
+      font-family: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+      font-size: 0.74rem;
+      color: var(--faint);
+      flex-shrink: 0;
+      transition: color 0.18s ease;
+    }
+
+    .ref-list a:hover .ref-title {
+      color: #ffffff;
+    }
+
+    .ref-list a:hover .ref-path {
+      color: var(--accent);
+    }
+
+    footer {
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-family: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+      font-size: 0.72rem;
+      color: var(--faint);
+    }
+
+    footer a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.18s ease;
+    }
+
+    footer a:hover {
+      color: var(--ink);
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 2rem 0.85rem;
+        background-attachment: scroll;
+      }
+      .frame {
+        padding: 2.25rem 1.4rem 1.6rem;
+      }
+      .topbar {
+        margin-bottom: 2.25rem;
+      }
+      .ref-list a {
+        flex-direction: column;
+        gap: 0.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="frame">
+    <header class="topbar">
+      <a href="/">← warum</a>
+      <span>verzeichnis</span>
+    </header>
+
+    <span class="tag">Referenzliste · index.html</span>
+    <h1>Alle vorhandenen Spuren</h1>
+    <p class="lead">
+      Übersicht aller aktiven Seiten in diesem Raum. Neue Spuren erscheinen hier, sobald sie angelegt sind.
+    </p>
+
+    <ul class="ref-list" aria-label="Referenzliste aller Seiten in warum">
+      <li>
+        <a href="/">
+          <span class="ref-title">Vorhalle — Die Frage als Gegenstand</span>
+          <span class="ref-path">/index.html</span>
+        </a>
+      </li>
+      <li>
+        <a href="/computer/">
+          <span class="ref-title">Warum ein Computer?</span>
+          <span class="ref-path">/computer/index.html</span>
+        </a>
+      </li>
+      <!-- Neue Spuren einfach nach diesem Muster ergänzen:
+      <li>
+        <a href="/elektrotechnik/">
+          <span class="ref-title">Warum Elektrotechnik?</span>
+          <span class="ref-path">/elektrotechnik/index.html</span>
+        </a>
+      </li>
+      -->
+    </ul>
+
+    <footer>
+      <span>status: offen · js: aus · cookies: keine</span>
+      <span>
+        <a href="/">start</a> ·
+        <a href="https://linux-raum-l4x9k1.nexus-genesis-it.workers.dev/">linux-raum</a> ·
+        <a href="https://linux-raum-l4x9k1.nexus-genesis-it.workers.dev/impressum">impressum</a> ·
+        <a href="mailto:nexus.genesis.it@gmail.com">kontakt</a>
+      </span>
+    </footer>
+  </main>
+</body>
+</html>
