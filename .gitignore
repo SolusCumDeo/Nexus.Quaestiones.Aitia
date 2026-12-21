@@ -1,1 +1,10 @@
 node_modules/
+
+# Google Drive for Desktop / Sync-Artefakte
+.tmp.drivedownload/
+.tmp.driveupload/
+*.tmp
+*.gdoc
+*.gsheet
+*.gslides
+desktop.ini
